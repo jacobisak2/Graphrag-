@@ -1,19 +1,42 @@
-"""Groq LLM client for GraphRAG."""
+"""LLM client for GraphRAG - supports Groq and OpenRouter."""
 from typing import List, Dict, Any, Optional
 from groq import Groq
+from openai import OpenAI
 from loguru import logger
 from config import settings
 import json
 
 
 class LLMClient:
-    """Client for interacting with Groq LLM."""
+    """Client for interacting with LLM providers (Groq or OpenRouter)."""
 
     def __init__(self):
-        """Initialize Groq client."""
-        self.client = Groq(api_key=settings.groq_api_key)
-        self.model = settings.groq_model
-        logger.info(f"Groq LLM client initialized with model: {self.model}")
+        """Initialize LLM client based on configured provider."""
+        self.provider = settings.llm_provider.lower()
+
+        if self.provider == "openrouter":
+            # Initialize OpenRouter using OpenAI-compatible API
+            if not settings.openrouter_api_key:
+                raise ValueError("OpenRouter API key is required when using openrouter provider")
+
+            self.client = OpenAI(
+                api_key=settings.openrouter_api_key,
+                base_url=settings.openrouter_base_url
+            )
+            self.model = settings.openrouter_model
+            logger.info(f"OpenRouter LLM client initialized with model: {self.model}")
+
+        elif self.provider == "groq":
+            # Initialize Groq
+            if not settings.groq_api_key:
+                raise ValueError("Groq API key is required when using groq provider")
+
+            self.client = Groq(api_key=settings.groq_api_key)
+            self.model = settings.groq_model
+            logger.info(f"Groq LLM client initialized with model: {self.model}")
+
+        else:
+            raise ValueError(f"Unsupported LLM provider: {self.provider}. Choose 'groq' or 'openrouter'")
 
     def generate_completion(
         self,

@@ -17,9 +17,17 @@ class Settings(BaseSettings):
     pinecone_environment: str = "us-east-1-aws"
     pinecone_index_name: str = "graphrag-embeddings"
 
+    # LLM Provider Configuration
+    llm_provider: str = "groq"  # Options: "groq" or "openrouter"
+
     # Groq Configuration
-    groq_api_key: str
+    groq_api_key: str = ""
     groq_model: str = "mixtral-8x7b-32768"
+
+    # OpenRouter Configuration
+    openrouter_api_key: str = ""
+    openrouter_model: str = "anthropic/claude-3.5-sonnet"  # Default model
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
 
     # Embedding Configuration
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"

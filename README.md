@@ -1,11 +1,11 @@
 # GraphRAG: Graph-based Retrieval Augmented Generation
 
-A comprehensive GraphRAG implementation combining **Memgraph** for graph storage, **Pinecone** for semantic search, and **Groq** for LLM operations. This system features an advanced data pipeline for document processing and web scraping capabilities.
+A comprehensive GraphRAG implementation combining **Memgraph** for graph storage, **Pinecone** for semantic search, and **Groq/OpenRouter** for LLM operations. This system features an advanced data pipeline for document processing and web scraping capabilities.
 
 ## Features
 
 - 🔍 **Hybrid Search**: Combines semantic search (Pinecone) with graph traversal (Memgraph)
-- 🤖 **LLM Integration**: Powered by Groq for fast inference
+- 🤖 **LLM Integration**: Supports Groq (fast inference) and OpenRouter (access to multiple models including Claude, GPT-4, etc.)
 - 📚 **Multi-format Support**: PDF, DOCX, PPTX, TXT, MD, HTML
 - 🌐 **Web Scraping**: Advanced scraping with recursive crawling and sitemap support
 - 🔗 **Knowledge Graph**: Automatic entity and relationship extraction
@@ -88,19 +88,26 @@ A comprehensive GraphRAG implementation combining **Memgraph** for graph storage
    ```
 
 2. **Edit `.env` file with your API keys**
+
+   **Option A: Using Groq (default)**
    ```bash
-   # Required
+   LLM_PROVIDER=groq
    PINECONE_API_KEY=your_pinecone_api_key
    GROQ_API_KEY=your_groq_api_key
+   ```
 
-   # Optional
-   MEMGRAPH_HOST=localhost
-   MEMGRAPH_PORT=7687
+   **Option B: Using OpenRouter**
+   ```bash
+   LLM_PROVIDER=openrouter
+   PINECONE_API_KEY=your_pinecone_api_key
+   OPENROUTER_API_KEY=your_openrouter_api_key
+   OPENROUTER_MODEL=anthropic/claude-3.5-sonnet
    ```
 
 3. **Get API Keys**
    - **Pinecone**: [https://www.pinecone.io/](https://www.pinecone.io/)
    - **Groq**: [https://console.groq.com/](https://console.groq.com/)
+   - **OpenRouter**: [https://openrouter.ai/](https://openrouter.ai/) - Access to Claude, GPT-4, Gemini, and more
 
 ## Quick Start
 
@@ -218,9 +225,18 @@ Edit `config.py` or set environment variables:
 - `PINECONE_ENVIRONMENT` - Pinecone environment (default: us-east-1-aws)
 - `PINECONE_INDEX_NAME` - Index name (default: graphrag-embeddings)
 
-### Groq Settings
-- `GROQ_API_KEY` - Your Groq API key (required)
+### LLM Provider Settings
+- `LLM_PROVIDER` - Choose "groq" or "openrouter" (default: groq)
+
+#### Groq Settings (if using groq)
+- `GROQ_API_KEY` - Your Groq API key (required for groq)
 - `GROQ_MODEL` - Model to use (default: mixtral-8x7b-32768)
+
+#### OpenRouter Settings (if using openrouter)
+- `OPENROUTER_API_KEY` - Your OpenRouter API key (required for openrouter)
+- `OPENROUTER_MODEL` - Model to use (default: anthropic/claude-3.5-sonnet)
+  - Available models: anthropic/claude-3.5-sonnet, openai/gpt-4, google/gemini-pro, and many more
+- `OPENROUTER_BASE_URL` - API endpoint (default: https://openrouter.ai/api/v1)
 
 ### Embedding Settings
 - `EMBEDDING_MODEL` - Sentence transformer model (default: all-MiniLM-L6-v2)
@@ -252,7 +268,7 @@ Edit `config.py` or set environment variables:
    - Embedding generation
 
 3. **LLM Client** (`src/graphrag/llm_client.py`)
-   - Groq API integration
+   - Groq and OpenRouter API integration
    - Entity extraction
    - Answer generation
    - Query expansion
@@ -334,6 +350,7 @@ MIT License - see LICENSE file for details
 - **Memgraph** - Graph database platform
 - **Pinecone** - Vector database
 - **Groq** - Fast LLM inference
+- **OpenRouter** - Unified API for multiple LLM providers
 - **SentenceTransformers** - Embedding models
 
 ## Support
@@ -345,4 +362,4 @@ For issues and questions:
 
 ---
 
-Built with ❤️ using Memgraph, Pinecone, and Groq
+Built with ❤️ using Memgraph, Pinecone, Groq, and OpenRouter
